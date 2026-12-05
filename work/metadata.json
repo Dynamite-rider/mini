@@ -1,0 +1,6 @@
+{
+  "name": "Core-Deficit Sovereign Inversion & Upskilling Engine",
+  "description": "Deterministic client-side vector deficit calculation and sovereign upskilling engine for Indian engineering talent targeting Tier-1 Global Capability Centers (GCCs).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

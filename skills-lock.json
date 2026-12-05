@@ -1,0 +1,50 @@
+{
+  "skills": {
+    "antislop": {
+      "computedHash": "506ee47d8315ecab9783b889fd7ef2acc524e3c9e3c450b90abeefeae157965a",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "antislop-code": {
+      "computedHash": "b5a101fe3c2aa4ebce2ceb4e435ef80272b3b70cc6be647a6aa31fe02452102e",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "antislop-copywriting": {
+      "computedHash": "a962d0633adffc3dd03737c03c5d6ff0e4b77a13106752fd223849303130b0bd",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "antislop-human": {
+      "computedHash": "a83ef62dbec64f7fd4366eadced55c2d7b4c9c95f8bb3a1d25b42f40fcebd244",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "antislop-layoutmobile": {
+      "computedHash": "c3f54f8a065e9c371a9c5bb5076b41fc06bbeaeaca125f35459a4b8b17be34f2",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "antislop-pixel": {
+      "computedHash": "bf894fed1f6b2250cad539cc9de81cfff4a77fdacfae01b0165a900edb5a092c",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "antislop-ui": {
+      "computedHash": "09c3efcee47866061a1609e298068941eb1d35e73eea95ae67ea2453be3951a9",
+      "source": "./mit_repo/skills_repo/anti-slop",
+      "sourceType": "local"
+    },
+    "impeccable": {
+      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
+      "source": "./mit_repo/skills_repo/impeccable",
+      "sourceType": "local"
+    },
+    "improve": {
+      "computedHash": "ddc07215d602228ce86fa0b005913f44225fac6fc48f70aa5e9c0d3d47089bc5",
+      "source": "./mit_repo/skills_repo/improve",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}
