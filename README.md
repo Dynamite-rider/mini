@@ -1,96 +1,109 @@
 # Sovereign Recruitment Inversion Engine
 
-A full-stack, local-first competency mapping and code verification platform built to address high-dimensional resume information loss, keyword drift, and boilerplate portfolio plagiarism in technical hiring (aligned with **UN SDG Targets 8.6 & 4.4**).
+Local-first competency gap analysis, semantic GCC role matching, and AST-based code verification for engineering candidates (aligned with **UN SDG Targets 8.6 & 4.4**).
 
-## Core Architecture
+---
 
-```text
-┌─────────────────────────┐        ┌──────────────────────────┐      ┌───────────────────────────────┐
-│  React 19 + Vite UI     │─────▶│  Express TS Proxy        │─────▶│  Flask Python Microservice   │
-│  (Port 3000)            │        │  (server.ts)             │      │  (nlp_service_upgrade.py)     │
-└─────────────────────────┘        └──────────────────────────┘      └───────────────┬───────────────┘
-                                                                                   │
-                        ┌──────────────────────────────────────────────────────────┤
-                        ▼                                                          ▼
-        ┌───────────────────────────────┐                          ┌───────────────────────────────┐
-        │  FAISS IndexHNSWFlat (384-D)  │                          │  Tree-Sitter Multi-Lang AST   │
-        │  all-MiniLM-L6-v2 Embeddings  │                          │  Py / JS / TS / Go / Java / C++│
-        └───────────────┬───────────────┘                          └───────────────┬───────────────┘
-                        │                                                          │
-                        └────────────────────────────┬─────────────────────────────┘
-                                                     ▼
-                                     ┌───────────────────────────────┐
-                                     │  SQLite Relational Storage    │
-                                     │  (sovereign_engine.db - WAL)  │
-                                     └───────────────────────────────┘
+## Architecture
 
+```mermaid
+flowchart LR
+    UI["React 19 + Vite UI<br/>(:3000)"] -->|"REST /api/*"| GW["Express Proxy<br/>(server.ts)"]
+    GW -->|"HTTP Proxy"| NLP["Flask Microservice<br/>(nlp_service_upgrade.py :5001)"]
+    NLP --> FAISS["FAISS IndexHNSWFlat (384-d)<br/>all-MiniLM-L6-v2"]
+    NLP --> AST["Tree-Sitter AST Verifier<br/>Py · JS · TS · Go · Java · C++"]
+    NLP <--> DB[("SQLite (WAL)<br/>sovereign_engine.db")]
+```
 
-Key Engineering Modules
+---
 
-1. Semantic Vector Retrieval (FAISS + all-MiniLM-L6-v2): Indexes corporate GCC role benchmarks (STRIPE-BLR-INFRA, AMAZON-HYD-SYSTEMS, CRED-BLR-CORE, RAZORPAY-BLR-PAYMENTS, UBER-BLR-MOBILITY, ZOMATO-GGN-SCALE) in a 384-dimensional faiss.IndexHNSWFlat(384, 32) graph for fast K-Nearest Neighbors ($K=1$) role matching.
+## Core Capabilities
 
-2. Asymmetric Skill-Deficit Engine ($JD \setminus R$): Normalizes candidate tokens using a canonical technical alias map (e.g., Postgres $\rightarrow$ PostgreSQL, K8s $\rightarrow$ Kubernetes) and computes exact missing technical requirements.
+- **Semantic GCC Matching (`FAISS` + `all-MiniLM-L6-v2`):** Indexes 6 Tier-1 GCC engineering benchmarks (`STRIPE-BLR-INFRA`, `AMAZON-HYD-SYSTEMS`, `CRED-BLR-CORE`, `RAZORPAY-BLR-PAYMENTS`, `UBER-BLR-MOBILITY`, `ZOMATO-GGN-SCALE`) in `faiss.IndexHNSWFlat(384, 32)` for low-latency vector similarity search.
+- **Asymmetric Skill-Deficit Engine (`JD \ R`):** Normalizes resume tokens across canonical aliases (e.g., `Postgres → PostgreSQL`, `K8s → Kubernetes`) to compute exact missing requirements and pre-populate a targeted **Remediation Roadmap**.
+- **Multi-Language Tree-Sitter AST Verifier:** Parses submitted implementations across Python, JavaScript, TypeScript, Go, Java, and C++ to evaluate structural complexity, flag generic boilerplate, and automatically mint a SHA-256 **Skills Passport** on verification pass.
+- **Persistent SQLite Storage & Inspector:** Stores benchmarks, resume audits, AST runs, and issued passports in `sovereign_engine.db` (`PRAGMA foreign_keys = ON`, WAL mode) with a live **Database Inspector (SQLite)** tab in the UI.
 
-3. Identifier-Blind Multi-Language AST Verifier (Tree-Sitter): Parses submitted code across Python, JavaScript, TypeScript, Go, Java, and C++ using compiled Tree-Sitter grammars, stripping variable names and comments to detect boilerplate clones and mint SHA-256 Skills Passports for original implementations.
+---
 
-4. Persistent Relational Database (SQLite): Enforces foreign-key integrity (PRAGMA foreign_keys = ON) across four tables (corporate_benchmarks, candidate_audits, ast_verifications, skills_passports) with an interactive Database Inspector tab in the UI.
+## Tech Stack
 
-Tech Stack
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons, Motion |
+| **API Gateway** | Node.js, Express, TypeScript (`tsx`) |
+| **NLP & Vector Search** | Python 3.11, Flask, `faiss-cpu`, `sentence-transformers`, `pypdf` |
+| **AST Verification** | `tree-sitter` (Python, JavaScript, TypeScript, Go, Java, C++) |
+| **Database** | SQLite 3 (WAL mode) |
 
-• Frontend: React 19, TypeScript, Vite, Tailwind CSS, Three.js
-• API Gateway: Node.js, Express, TypeScript (tsx)
-• NLP & Vector Microservice: Python 3.11, Flask, faiss-cpu, sentence-transformers, pypdf
-• AST Parsing: tree-sitter (Python, JavaScript, TypeScript, Go, Java, C++ grammars)
-• Database: SQLite3 (WAL mode)
+---
 
-2-Step Quickstart Setup
+## Quickstart
 
+### 1. Install Dependencies
 
-1. Install Dependencies
-
-Navigate to the work/ directory and install both Node and Python dependencies:
-bash 
-
+```bash
 cd work
-
-# Install frontend and Express gateway dependencies
 npm install
 
-# Create Python virtual environment and install NLP/AST dependencies
-python -m venv .venv 
+# Create Python 3.11 virtual environment & install NLP/AST packages
+python -m venv .venv
+```
 
-# Windows PowerShell:
+Activate the virtual environment and install Python dependencies:
+
+```powershell
+# Windows (PowerShell)
 .venv\Scripts\Activate.ps1
-
-# macOS / Linux:
-# source .venv/bin/activate
-
 pip install -r requirements.txt
+```
 
-(Use code with caution.)
+```bash
+# macOS / Linux
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-2. Run the Full-Stack Application
+### 2. Run Locally
 
-Open two terminals inside the work/ directory:
+Start the Flask microservice and Express + Vite server in two terminals from `work/`:
 
-Terminal 1 — Start the Python FAISS & Tree-Sitter Microservice:
-
-bash-
-
+```bash
+# Terminal 1 — Flask NLP, Tree-Sitter AST & SQLite (:5001)
 npm run dev:nlp
+```
 
-(Use code with caution.)
-
-Terminal 2 — Start the Express Proxy & Vite Frontend:
-
-bash
-
+```bash
+# Terminal 2 — Express Proxy & Vite Frontend (:3000)
 npm run dev
+```
 
-(Use code with caution.)
+Open **<http://localhost:3000>** to run resume audits, follow the pre-populated remediation roadmap, verify code via Tree-Sitter AST, and inspect live SQLite tables.
 
-Open http://localhost:3000 in your browser to run resume audits, generate mutated remediation roadmaps, verify code via Tree-Sitter AST, and inspect live SQLite records.
+---
 
-License
+## API & Database Overview
 
-This project is built on permissive MIT/BSD/Apache-2.0 open-source components and is released under the MIT License.
+| Endpoint | Method | Purpose |
+| :--- | :--- | :--- |
+| `/api/health` | `GET` | Express, Flask, FAISS index size, and DB row counts |
+| `/api/analyze-resume` | `POST` | Runs FAISS HNSW match + token deficit analysis; persists to `candidate_audits` |
+| `/api/validate-code-ast` | `POST` | Parses code via Tree-Sitter; persists to `ast_verifications` and mints `skills_passports` on pass |
+| `/api/db/records` | `GET` | Returns row counts, ER schema metadata, and recent rows for all 4 tables |
+
+---
+
+## Project Structure
+
+```text
+work/
+├── database.py               # SQLite schema, 6 GCC seed benchmarks & CRUD helpers
+├── nlp_service_upgrade.py    # Flask API, FAISS HNSW index & Tree-Sitter AST verifier
+├── server.ts                 # Express API proxy & Vite dev/static server
+├── requirements.txt          # Python dependencies
+├── package.json              # Node scripts & frontend dependencies
+└── src/
+    ├── App.tsx               # End-to-end workspace state (audit_id → roadmap → AST → passport)
+    ├── data/mockData.ts      # GCC targets & baseline candidate profiles
+    └── components/           # ResumeAuditPanel, RemediationRoadmap, AstVerificationPanel, DatabaseInspector, Nodes 1–5
+```
