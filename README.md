@@ -4,7 +4,7 @@ A full-stack, local-first competency mapping and code verification platform buil
 
 ## Core Architecture
 
-```text
+
 ┌─────────────────────────┐        ┌──────────────────────────┐      ┌───────────────────────────────┐
 │  React 19 + Vite UI     │─────▶│  Express TS Proxy        │─────▶│  Flask Python Microservice   │
 │  (Port 3000)            │        │  (server.ts)             │      │  (nlp_service_upgrade.py)     │
