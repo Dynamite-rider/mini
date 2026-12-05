@@ -80,3 +80,10 @@ agents/
 skills-lock.json
 
 .aistudio/
+run.text
+
+.venv/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*

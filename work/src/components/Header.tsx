@@ -12,13 +12,16 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'engine', label: 'Vector Matrix' },
+  { id: 'engine', label: 'Vector & Resume Audit' },
+  { id: 'roadmap', label: 'Remediation Roadmap' },
+  { id: 'ast', label: 'AST Verifier' },
   { id: 'node1', label: '1. TPO Stealth' },
   { id: 'node2', label: '2. Skills Passport' },
   { id: 'node3', label: '3. Scam Auditor' },
   { id: 'node4', label: '4. Mutator' },
   { id: 'node5', label: '5. Limbo State' },
-  { id: 'interview', label: 'Voice Sandbox' }
+  { id: 'interview', label: 'Voice Sandbox' },
+  { id: 'db', label: 'Database Inspector (SQLite)' }
 ];
 
 export const Header: React.FC<HeaderProps> = ({

@@ -46,31 +46,79 @@ export const CORPORATE_TARGETS: CorporateTarget[] = [
     requirements: ['Python', 'FastAPI', 'Docker', 'Kafka', 'CI/CD Pipeline', 'PostgreSQL'],
     baseLPA: '₹34.5 LPA - ₹46.0 LPA Base + Equity',
     mutationContext: 'Real-time high-concurrency event-driven tracking schemas modeling the Bengaluru Metro (Purple Line) transit station throughput volume bottlenecks under peak load conditions.',
-    architecturalFocus: 'Async event loop optimization, idempotency key guarantees, zero-data-loss commit log offsets.'
+    architecturalFocus: 'Async event loop optimization, idempotency key guarantees, zero-data-loss commit log offsets.',
+    eVerify: 'VERIFIED_GCC_TIER1',
+    sponsorship: 'Direct India GCC + L1 Internal Mobility Eligible'
   },
   {
-    id: 'jpmc-hyd',
-    company: 'JPMorgan Chase & Co.',
+    id: 'amazon-hyd',
+    company: 'Amazon Development Centre India',
     location: 'Hyderabad CoE (Financial District)',
-    roleTitle: 'Quantitative MLOps & Distributed Systems Associate',
-    nodeId: 'JPMC-HYD-MLOPS',
-    division: 'Algorithmic Risk Infrastructure & Production Telemetry',
-    requirements: ['Python', 'Docker', 'Kubernetes', 'Prometheus', 'Git', 'Linux'],
-    baseLPA: '₹26.0 LPA - ₹36.0 LPA Base',
-    mutationContext: 'Distributed network workload load balancing architectures and automated LLM programmatic API token-burn optimization scripts.',
-    architecturalFocus: 'Custom Prometheus metric scrapers, container lifecycle orchestration, pod auto-scaling telemetry.'
+    roleTitle: 'Distributed Systems & Cloud SDE',
+    nodeId: 'AMAZON-HYD-SYSTEMS',
+    division: 'AWS Control Plane & High-Availability Storage',
+    requirements: ['Java', 'Python', 'Docker', 'Kubernetes', 'Distributed Systems', 'CI/CD Pipeline'],
+    baseLPA: '₹28.0 LPA - ₹42.0 LPA Base + RSUs',
+    mutationContext: 'Multi-AZ consensus state replication and backpressure-aware queue schedulers calibrated for peak Great Indian Festival burst traffic.',
+    architecturalFocus: 'Consistent hashing rings, lease-based leader election, automated deployment rollbacks.',
+    eVerify: 'VERIFIED_GCC_TIER1',
+    sponsorship: 'Direct India GCC + Global Transfer Track'
+  },
+  {
+    id: 'cred-blr',
+    company: 'CRED',
+    location: 'Bengaluru (Indiranagar Core)',
+    roleTitle: 'Core Backend & Ledger Platform Engineer',
+    nodeId: 'CRED-BLR-CORE',
+    division: 'Double-Entry Rewards & Settlement Ledger',
+    requirements: ['Go', 'Java', 'Kafka', 'PostgreSQL', 'Redis', 'Microservices'],
+    baseLPA: '₹32.0 LPA - ₹45.0 LPA Base + ESOPs',
+    mutationContext: 'Deterministic double-entry ledger reconciliation handling 10k+ TPS UPI bill settlement spikes with strict idempotency.',
+    architecturalFocus: 'Transactional outbox pattern, Redis distributed locks, partitioned Kafka consumers.',
+    eVerify: 'VERIFIED_UNICORN_FINTECH',
+    sponsorship: 'India Product Core (High-Equity Track)'
+  },
+  {
+    id: 'razorpay-blr',
+    company: 'Razorpay',
+    location: 'Bengaluru (Koramangala FinTech Hub)',
+    roleTitle: 'High-Throughput Payment Gateway Engineer',
+    nodeId: 'RAZORPAY-BLR-PAYMENTS',
+    division: 'UPI Switch & Merchant Webhook Orchestration',
+    requirements: ['Go', 'Python', 'Kafka', 'PostgreSQL', 'Docker', 'Kubernetes'],
+    baseLPA: '₹30.0 LPA - ₹42.0 LPA Base + ESOPs',
+    mutationContext: 'Adaptive circuit-breaker payment router compensating for bank gateway latency spikes during flash-sale windows.',
+    architecturalFocus: 'Exponential backoff retry queues, Postgres advisory locks, zero-downtime Kubernetes rollouts.',
+    eVerify: 'VERIFIED_FINTECH_TIER1',
+    sponsorship: 'India Payments Core (Direct Engineering)'
   },
   {
     id: 'uber-blr',
     company: 'Uber India Tech Core',
     location: 'Bengaluru Tech Center (Kadubeesanahalli)',
-    roleTitle: 'High-Concurrency Dispatch Systems Engineer',
-    nodeId: 'UBER-BLR-DISPATCH',
+    roleTitle: 'Real-Time Dispatch & Mobility Systems Engineer',
+    nodeId: 'UBER-BLR-MOBILITY',
     division: 'Geospatial Stream Partitioning & Routing Core',
     requirements: ['Go', 'Docker', 'Kafka', 'Redis', 'PostgreSQL', 'Kubernetes'],
     baseLPA: '₹36.0 LPA - ₹48.0 LPA Base + RSUs',
-    mutationContext: 'Geospatial H3/QuadTree indexing and dynamic surge multiplier reconciliation during heavy monsoon cloudburst events in Bengaluru Silk Board junction.',
-    architecturalFocus: 'In-memory geospatial key-value caches, sub-millisecond driver matching state machines.'
+    mutationContext: 'Geospatial H3/QuadTree indexing and dynamic surge multiplier reconciliation during heavy monsoon cloudburst events at Bengaluru Silk Board junction.',
+    architecturalFocus: 'In-memory geospatial key-value caches, sub-millisecond driver matching state machines.',
+    eVerify: 'VERIFIED_GCC_TIER1',
+    sponsorship: 'Direct India GCC + L1 Global Mobility'
+  },
+  {
+    id: 'zomato-ggn',
+    company: 'Zomato',
+    location: 'Gurugram (Cyber City Core)',
+    roleTitle: 'Hyperlocal Scale & Logistics Infrastructure Engineer',
+    nodeId: 'ZOMATO-GGN-SCALE',
+    division: 'Real-Time Fleet Telemetry & Order Dispatch',
+    requirements: ['Go', 'Python', 'Redis', 'Kafka', 'Kubernetes', 'Linux'],
+    baseLPA: '₹28.0 LPA - ₹40.0 LPA Base + ESOPs',
+    mutationContext: 'Real-time rider ETA prediction pipeline ingesting GPS pings across NCR dinner-rush surges with sub-second Redis geo-updates.',
+    architecturalFocus: 'Linux kernel socket tuning, Redis Streams consumer groups, resilient Kubernetes autoscaling.',
+    eVerify: 'VERIFIED_HYPERLOCAL_CORE',
+    sponsorship: 'Gurugram Core Infrastructure Track'
   }
 ];
 

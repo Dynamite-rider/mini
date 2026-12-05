@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { CandidateProfile } from '../types';
+import { CandidateProfile, SkillsPassportDbRecord } from '../types';
 import { generateSkillsPassportPayload, computeSha256Hex } from '../utils/engine';
 import { KeyRound, GitCommit, GitPullRequest, Code2, Download, Check, Copy, ShieldCheck } from 'lucide-react';
 
 interface Node2SkillsPassportProps {
   candidate: CandidateProfile;
   verifiedSkills: string[];
+  issuedPassport?: SkillsPassportDbRecord | null;
 }
 
 export const Node2SkillsPassport: React.FC<Node2SkillsPassportProps> = ({
   candidate,
-  verifiedSkills
+  verifiedSkills,
+  issuedPassport,
 }) => {
   const [viewMode, setViewMode] = useState<'decoded' | 'encoded'>('decoded');
   const [copied, setCopied] = useState(false);
@@ -102,6 +104,19 @@ export const Node2SkillsPassport: React.FC<Node2SkillsPassportProps> = ({
       </div>
 
       {/* GitHub Execution Capacity Metrics Strip */}
+      {issuedPassport && (
+        <div className="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/60 text-xs font-mono space-y-1.5">
+          <div className="flex items-center justify-between gap-2 text-emerald-800 dark:text-emerald-300 font-bold">
+            <span>SQLite-Backed AST Verified Skills Passport Active</span>
+            <span>{issuedPassport.ast_status}</span>
+          </div>
+          <div className="text-slate-700 dark:text-slate-200 break-all">
+            passport_id: <span className="font-bold">{issuedPassport.passport_id}</span>
+            {issuedPassport.audit_id ? ` · audit_id: #${issuedPassport.audit_id}` : ''}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
           <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 text-xs font-mono mb-1">

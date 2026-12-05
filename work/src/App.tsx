@@ -1,17 +1,26 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { CANDIDATE_PROFILES, CORPORATE_TARGETS } from './data/mockData';
-import { CandidateProfile } from './types';
+import {
+  AstVerificationResult,
+  CandidateProfile,
+  ResumeAuditResult,
+  SkillsPassportDbRecord,
+} from './types';
 import { computeDeficitAnalysis } from './utils/engine';
 import { Header } from './components/Header';
 import { LandingPage } from './components/LandingPage';
 import { VectorEngineSandbox } from './components/VectorEngineSandbox';
+import { ResumeAuditPanel } from './components/ResumeAuditPanel';
+import { RemediationRoadmap } from './components/RemediationRoadmap';
+import { AstVerificationPanel } from './components/AstVerificationPanel';
+import { DatabaseInspector } from './components/DatabaseInspector';
 import { Node1TpoProxy } from './components/Node1TpoProxy';
 import { Node2SkillsPassport } from './components/Node2SkillsPassport';
 import { Node3SyllabusAuditor } from './components/Node3SyllabusAuditor';
 import { Node4PortfolioMutator } from './components/Node4PortfolioMutator';
 import { Node5OnboardingLimbo } from './components/Node5OnboardingLimbo';
 import { InterviewSandbox } from './components/InterviewSandbox';
-import { ShieldCheck, Cpu, Zap, Activity } from 'lucide-react';
+import { ShieldCheck, Cpu, Zap, Activity, Database } from 'lucide-react';
 
 const SESSION_STORAGE_KEY = 'skillbridge_session';
 
@@ -49,6 +58,13 @@ export default function App() {
     initialSession?.targetId || CORPORATE_TARGETS[0].id
   );
 
+  // End-to-end backend audit -> roadmap -> Tree-Sitter AST -> SQLite Passport state
+  const [activeAuditId, setActiveAuditId] = useState<number | null>(null);
+  const [latestAudit, setLatestAudit] = useState<ResumeAuditResult | null>(null);
+  const [auditedDeficitTokens, setAuditedDeficitTokens] = useState<string[] | null>(null);
+  const [latestAstResult, setLatestAstResult] = useState<AstVerificationResult | null>(null);
+  const [latestPassport, setLatestPassport] = useState<SkillsPassportDbRecord | null>(null);
+
   // Sync html .dark class cleanly
   useEffect(() => {
     const root = document.documentElement;
@@ -78,6 +94,25 @@ export default function App() {
       selectedTarget.id
     );
   }, [selectedCandidate.skills, selectedTarget.requirements, selectedCandidate.id, selectedTarget.id]);
+
+  const activeDeficitTokens = auditedDeficitTokens ?? analysis.missingSkills;
+
+  const handleAuditComplete = (result: ResumeAuditResult) => {
+    setActiveAuditId(result.audit_id);
+    setLatestAudit(result);
+    setAuditedDeficitTokens(result.deficit_tokens);
+    const matchedTarget = CORPORATE_TARGETS.find(t => t.nodeId === result.matched_node_id);
+    if (matchedTarget) {
+      setSelectedTargetId(matchedTarget.id);
+    }
+  };
+
+  const handleAstComplete = (result: AstVerificationResult) => {
+    setLatestAstResult(result);
+    if (result.skills_passport) {
+      setLatestPassport(result.skills_passport);
+    }
+  };
 
   // Skill Token mutation handlers
   const handleAddSkill = (skillName: string) => {
@@ -213,15 +248,32 @@ export default function App() {
               <span className="text-indigo-700 dark:text-indigo-300 font-semibold tabular-nums">3.4ms</span>
             </span>
           </div>
-          <div className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>E-Verify/GCC Sensor: ACTIVE</span>
+          <div className="inline-flex items-center gap-3 text-emerald-700 dark:text-emerald-400 font-semibold">
+            {activeAuditId !== null && (
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-700/60 text-indigo-700 dark:text-indigo-300">
+                <Database className="w-3 h-3" />
+                <span>Audit #{activeAuditId} Active</span>
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>SQLite + E-Verify Sensor: ACTIVE</span>
+            </span>
           </div>
         </div>
 
         {/* Main Workspace Views */}
         {activeTab === 'engine' && (
           <div className="space-y-8">
+            <ResumeAuditPanel
+              selectedCandidate={selectedCandidate}
+              targets={CORPORATE_TARGETS}
+              selectedTarget={selectedTarget}
+              latestAudit={latestAudit}
+              onAuditComplete={handleAuditComplete}
+              onOpenRoadmap={() => setActiveTab('roadmap')}
+            />
+
             <VectorEngineSandbox
               candidates={candidates}
               targets={CORPORATE_TARGETS}
@@ -229,7 +281,10 @@ export default function App() {
               selectedTarget={selectedTarget}
               analysis={analysis}
               onSelectCandidate={c => setSelectedCandidateId(c.id)}
-              onSelectTarget={t => setSelectedTargetId(t.id)}
+              onSelectTarget={t => {
+                setSelectedTargetId(t.id);
+                setAuditedDeficitTokens(null);
+              }}
               onAddSkill={handleAddSkill}
               onRemoveSkill={handleRemoveSkill}
               onResetCandidate={handleResetCandidate}
@@ -277,6 +332,30 @@ export default function App() {
           </div>
         )}
 
+        {activeTab === 'roadmap' && (
+          <RemediationRoadmap
+            activeAuditId={activeAuditId}
+            latestAudit={latestAudit}
+            deficitTokens={activeDeficitTokens}
+            target={selectedTarget}
+            onProceedToAst={() => setActiveTab('ast')}
+            onRunAuditFirst={() => setActiveTab('engine')}
+          />
+        )}
+
+        {activeTab === 'ast' && (
+          <AstVerificationPanel
+            activeAuditId={activeAuditId}
+            candidate={selectedCandidate}
+            target={selectedTarget}
+            deficitTokens={activeDeficitTokens}
+            latestAstResult={latestAstResult}
+            onAstComplete={handleAstComplete}
+            onOpenPassport={() => setActiveTab('node2')}
+            onOpenDbInspector={() => setActiveTab('db')}
+          />
+        )}
+
         {activeTab === 'node1' && (
           <Node1TpoProxy
             candidate={selectedCandidate}
@@ -287,7 +366,8 @@ export default function App() {
         {activeTab === 'node2' && (
           <Node2SkillsPassport
             candidate={selectedCandidate}
-            verifiedSkills={analysis.intersectingSkills}
+            verifiedSkills={latestAudit?.matched_tokens || analysis.intersectingSkills}
+            issuedPassport={latestPassport}
           />
         )}
 
@@ -311,10 +391,12 @@ export default function App() {
         {activeTab === 'interview' && (
           <InterviewSandbox
             target={selectedTarget}
-            missingSkills={analysis.missingSkills}
+            missingSkills={activeDeficitTokens}
             isDark={isDark}
           />
         )}
+
+        {activeTab === 'db' && <DatabaseInspector />}
       </main>
 
       {/* Clean Footer */}
@@ -328,9 +410,9 @@ export default function App() {
           </div>
 
           <div className="flex items-center justify-center gap-4 text-slate-500 dark:text-slate-500">
-            <span>Client-Side Deterministic Runtime</span>
+            <span>Express Proxy + Flask FAISS/AST</span>
             <span aria-hidden="true">·</span>
-            <span>Zero External API Calls</span>
+            <span>SQLite Persistent Engine</span>
           </div>
         </div>
       </footer>
