@@ -1,0 +1,21 @@
+=======================================
+first backend 
+=======================================
+$env:PATH = "C:\Users\HP\AppData\Local\nvm\v24.20.0;$env:PATH"
+cd c:\Users\HP\Desktop\mini\work
+npm run dev:nlp
+=======================================
+next frontend 
+=======================================
+$env:PATH = "C:\Users\HP\AppData\Local\nvm\v24.20.0;$env:PATH"
+cd c:\Users\HP\Desktop\mini\work
+npm run dev
+=======================================
+optional- database
+=======================================
+SQLite File on Disk:
+      • File location: work/sovereign_engine.db (plus sovereign_engine.db-wal and
+      sovereign_engine.db-shm while active).
+      • Quick terminal dump from C:\Users\HP\Desktop\mini\work:
+        .venv\Scripts\python.exe -c "import database, json;
+        print(json.dumps(database.get_db_records(), indent=2))"

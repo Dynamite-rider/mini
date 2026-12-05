@@ -84,13 +84,10 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
               <span>Zero Cloud Ingress</span>
             </div>
             <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white text-balance">
-              Asymmetric Vector-Deficit Inversion Engine
+              Interactive Skill Explorer
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-              Eliminates the Tier-2/Tier-3 engineering rejection cliff by computing the relative complement set in browser memory:
-              <code className="font-mono text-rose-700 dark:text-rose-300 ml-1.5 px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 font-semibold text-xs">
-                Deficit = JD \ R = {'{ t ∈ JD | t ∉ R }'}
-              </code>
+              Add or remove skills on your profile to see how your readiness changes across target roles in real time.
             </p>
           </div>
 
@@ -402,7 +399,7 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
                 <div className="flex items-center justify-between text-xs font-mono font-semibold text-rose-800 dark:text-rose-400 mb-2.5">
                   <div className="flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
-                    <span>Computed Deficits (JD \ R)</span>
+                    <span>Missing Skills</span>
                   </div>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">Click to add</span>
                 </div>
