@@ -87,3 +87,5 @@ run.text
 *.db-wal
 *.db-shm
 *.sqlite*
+
+run.txt

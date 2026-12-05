@@ -1,3 +1,0 @@
-$env:PATH = "C:\Users\HP\AppData\Local\nvm\v24.20.0;$env:PATH"
-cd c:\Users\HP\Desktop\mini\work
-npm run dev
