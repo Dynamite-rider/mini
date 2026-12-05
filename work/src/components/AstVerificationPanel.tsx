@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AstVerificationResult, CandidateProfile, CorporateTarget } from '../types';
 import { ShieldCheck, Code2, AlertTriangle, CheckCircle2, Link2, Loader2, KeyRound } from 'lucide-react';
 
@@ -7,6 +7,7 @@ interface AstVerificationPanelProps {
   candidate: CandidateProfile;
   target: CorporateTarget;
   deficitTokens: string[];
+  initialCode?: string | null;
   latestAstResult: AstVerificationResult | null;
   onAstComplete: (result: AstVerificationResult) => void;
   onOpenPassport: () => void;
@@ -55,15 +56,23 @@ export const AstVerificationPanel: React.FC<AstVerificationPanelProps> = ({
   candidate,
   target,
   deficitTokens,
+  initialCode,
   latestAstResult,
   onAstComplete,
   onOpenPassport,
   onOpenDbInspector,
 }) => {
   const [language, setLanguage] = useState<'python' | 'javascript' | 'typescript' | 'go' | 'java' | 'cpp'>('python');
-  const [code, setCode] = useState(SAMPLE_ORIGINAL_PYTHON);
+  const [code, setCode] = useState(initialCode || SAMPLE_ORIGINAL_PYTHON);
   const [isValidating, setIsValidating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialCode) {
+      setLanguage('python');
+      setCode(initialCode);
+    }
+  }, [initialCode]);
 
   const handleValidate = async (e: React.FormEvent) => {
     e.preventDefault();

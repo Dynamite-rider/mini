@@ -114,11 +114,16 @@ export const InterviewSandbox: React.FC<InterviewSandboxProps> = ({
       setEvaluationScore(null);
     } else {
       setIsRecording(false);
+      const coverageRatio = keyVariables.length > 0 ? spokenTokens.length / keyVariables.length : 0;
+      const durationFactor = Math.min(1, recordedDuration / 6);
+      const densityScore = Math.round((coverageRatio * 0.75 + durationFactor * 0.25) * 100);
+      const pacingWpm = recordedDuration > 0 ? Math.min(165, Math.max(85, 95 + spokenTokens.length * 14)) : 0;
+      const fillerPenalty = recordedDuration < 2 ? -5 : 0;
       setEvaluationScore({
-        densityScore: 89,
-        pacingWpm: 132,
-        fillerPenalty: -1.5,
-        passed: true
+        densityScore,
+        pacingWpm,
+        fillerPenalty,
+        passed: densityScore >= 60
       });
     }
   };
@@ -129,7 +134,7 @@ export const InterviewSandbox: React.FC<InterviewSandboxProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">
-            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Simulation Sandbox</span>
+            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Simulation Sandbox [SIMULATION]</span>
             <span aria-hidden="true">·</span>
             <span>Automated Screening Emulator</span>
           </div>
@@ -254,8 +259,10 @@ export const InterviewSandbox: React.FC<InterviewSandboxProps> = ({
           <div className="p-4 rounded-lg bg-emerald-50/70 dark:bg-slate-900/90 border border-emerald-300 dark:border-emerald-500/50 space-y-3 font-mono text-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-emerald-200 dark:border-slate-800">
               <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-400 font-bold">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Mercer Mettl Screening Result: Passed (Proceed to Onsite)</span>
+                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  [SIMULATION] Screening Result: {evaluationScore.passed ? 'Passed (Proceed to Onsite)' : 'Needs Deeper Technical Coverage'}
+                </span>
               </div>
               <span className="text-emerald-900 dark:text-white font-bold bg-white dark:bg-emerald-950 px-2.5 py-1 rounded border border-emerald-300 dark:border-emerald-800 tabular-nums self-start sm:self-auto">
                 Score: {evaluationScore.densityScore}/100

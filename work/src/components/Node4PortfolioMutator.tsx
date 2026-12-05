@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { CandidateProfile, CorporateTarget } from '../types';
 import { mutatePortfolioArchitecture } from '../utils/engine';
-import { Code, Copy, Check, FolderTree, Terminal, RefreshCw } from 'lucide-react';
+import { Code, Copy, Check, FolderTree, Terminal, RefreshCw, ArrowRight } from 'lucide-react';
 
 interface Node4PortfolioMutatorProps {
   candidate: CandidateProfile;
   target: CorporateTarget;
   missingSkills: string[];
+  onSendToAstVerifier?: (code: string) => void;
 }
 
 export const Node4PortfolioMutator: React.FC<Node4PortfolioMutatorProps> = ({
   candidate,
   target,
-  missingSkills
+  missingSkills,
+  onSendToAstVerifier
 }) => {
   const [activeCodeTab, setActiveCodeTab] = useState<'implementation' | 'tree' | 'dockerfile'>('implementation');
   const [copied, setCopied] = useState(false);
@@ -50,12 +52,23 @@ export const Node4PortfolioMutator: React.FC<Node4PortfolioMutatorProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="bg-emerald-50 dark:bg-slate-900 border border-emerald-200 dark:border-slate-800 px-3.5 py-2 rounded-lg text-right">
-            <div className="text-[11px] font-mono text-emerald-700 dark:text-slate-400">ATS Uniqueness</div>
+          <div className="bg-emerald-50 dark:bg-[#090F1E] border border-emerald-200 dark:border-slate-800 px-3.5 py-2 rounded-lg text-right">
+            <div className="text-[11px] font-mono text-emerald-700 dark:text-slate-400">Mutator Target [DEMO]</div>
             <div className="text-xs font-mono font-bold text-emerald-800 dark:text-emerald-400 tabular-nums">
-              {spec.uniquenessScore}% Immune
+              {spec.uniquenessScore}% Entropy
             </div>
           </div>
+
+          {onSendToAstVerifier && (
+            <button
+              type="button"
+              onClick={() => onSendToAstVerifier(spec.coreImplementationCode)}
+              className="px-3.5 py-2.5 min-h-[44px] inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-mono font-semibold transition-colors whitespace-nowrap shadow-xs"
+            >
+              <span>Send to AST Verifier</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
 
           <button
             type="button"

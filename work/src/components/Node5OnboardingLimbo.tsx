@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CandidateProfile, BridgeOpportunity } from '../types';
 import { BRIDGE_OPPORTUNITIES } from '../data/mockData';
-import { Zap, CheckCircle2, Flame, ArrowUpRight } from 'lucide-react';
+import { Wallet, CheckCircle2, Flame, ArrowUpRight } from 'lucide-react';
 
 interface Node5OnboardingLimboProps {
   candidate: CandidateProfile;
@@ -37,7 +37,7 @@ export const Node5OnboardingLimbo: React.FC<Node5OnboardingLimboProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">
-            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Node 05</span>
+            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Node 05 [SIMULATION]</span>
             <span aria-hidden="true">·</span>
             <span>Limbo Capitalization Multiplier</span>
           </div>
@@ -113,8 +113,8 @@ export const Node5OnboardingLimbo: React.FC<Node5OnboardingLimboProps> = ({
         {/* Bridge Liquidity Generated */}
         <div className="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
           <div className="flex items-center justify-between text-xs font-mono text-emerald-800 dark:text-emerald-300 mb-1 font-medium">
-            <span>Active Bridge Runway</span>
-            <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <span>Active Bridge Runway [SIMULATION]</span>
+            <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
           </div>
           <div className="text-2xl font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
             ₹{totalBridgeEarnings > 0 ? totalBridgeEarnings.toLocaleString('en-IN') : '0'}/mo
@@ -182,7 +182,7 @@ export const Node5OnboardingLimbo: React.FC<Node5OnboardingLimboProps> = ({
                     type="button"
                     onClick={() => handleClaim(opp)}
                     disabled={isClaimed}
-                    className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                       isClaimed
                         ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 cursor-default'
                         : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'

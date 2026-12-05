@@ -23,6 +23,18 @@ import { InterviewSandbox } from './components/InterviewSandbox';
 import { ShieldCheck, Cpu, Activity, Database } from 'lucide-react';
 
 const SESSION_STORAGE_KEY = 'skillbridge_session';
+const THEME_STORAGE_KEY = 'skillbridge_theme';
+
+function loadInitialDarkMode(): boolean {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light') return false;
+    if (saved === 'dark') return true;
+  } catch {
+    // Ignore storage errors
+  }
+  return true; // Default to Obsidian Telemetry Deck dark workstation
+}
 
 interface StoredSession {
   candidateId: string;
@@ -45,7 +57,7 @@ export default function App() {
   const initialSession = useMemo(() => loadStoredSession(), []);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(Boolean(initialSession));
   const [activeTab, setActiveTab] = useState<string>('engine');
-  const [isDark, setIsDark] = useState<boolean>(false);
+  const [isDark, setIsDark] = useState<boolean>(() => loadInitialDarkMode());
   const [candidates, setCandidates] = useState<CandidateProfile[]>(() =>
     initialSession?.customProfile
       ? [initialSession.customProfile, ...CANDIDATE_PROFILES]
@@ -64,14 +76,20 @@ export default function App() {
   const [auditedDeficitTokens, setAuditedDeficitTokens] = useState<string[] | null>(null);
   const [latestAstResult, setLatestAstResult] = useState<AstVerificationResult | null>(null);
   const [latestPassport, setLatestPassport] = useState<SkillsPassportDbRecord | null>(null);
+  const [mutatedCodeDraft, setMutatedCodeDraft] = useState<string | null>(null);
 
-  // Sync html .dark class cleanly
+  // Sync html .dark class cleanly and persist theme choice
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
     }
   }, [isDark]);
 
@@ -217,7 +235,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 flex flex-col selection:bg-indigo-600 selection:text-white font-sans antialiased transition-colors duration-200">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-white flex flex-col selection:bg-indigo-600 selection:text-white font-sans antialiased transition-colors duration-200">
       {/* Top 3-Zone Header */}
       <Header
         activeTab={activeTab}
@@ -232,7 +250,7 @@ export default function App() {
       {/* Main Content Viewport */}
       <main className="flex-1 max-w-7xl mx-auto px-4 lg:px-8 py-6 w-full space-y-8">
         {/* Compact Workspace Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white dark:bg-[#090F1E] border border-slate-200 dark:border-slate-800 text-xs font-mono">
           <div className="flex flex-wrap items-center gap-4 text-slate-600 dark:text-slate-300">
             <span className="inline-flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
@@ -351,6 +369,7 @@ export default function App() {
             candidate={selectedCandidate}
             target={selectedTarget}
             deficitTokens={activeDeficitTokens}
+            initialCode={mutatedCodeDraft}
             latestAstResult={latestAstResult}
             onAstComplete={handleAstComplete}
             onOpenPassport={() => setActiveTab('node2')}
@@ -379,7 +398,11 @@ export default function App() {
           <Node4PortfolioMutator
             candidate={selectedCandidate}
             target={selectedTarget}
-            missingSkills={analysis.missingSkills}
+            missingSkills={activeDeficitTokens}
+            onSendToAstVerifier={code => {
+              setMutatedCodeDraft(code);
+              setActiveTab('ast');
+            }}
           />
         )}
 

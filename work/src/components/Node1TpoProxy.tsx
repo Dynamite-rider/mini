@@ -46,7 +46,7 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">
-            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Node 01</span>
+            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Node 01 [SIMULATION]</span>
             <span aria-hidden="true">·</span>
             <span>Institutional Evasion Multiplier</span>
           </div>
@@ -97,8 +97,8 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
 
           <div className="space-y-2.5 text-xs font-mono">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500 shrink-0">Student ID:</span>
-              <span className="text-slate-800 dark:text-slate-300 truncate">AKTU_2022_CS_{candidate.name.replace(' ', '').toUpperCase()}</span>
+              <span className="text-slate-500 shrink-0">Candidate Ref:</span>
+              <span className="text-slate-800 dark:text-slate-300 truncate">{candidate.id.toUpperCase()}</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-slate-500 shrink-0">Recorded Status:</span>
@@ -167,7 +167,7 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
             type="button"
             onClick={handleSimulateDispatch}
             disabled={isDispatching}
-            className={`px-4 py-2 min-h-[40px] rounded-lg text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
               isDispatching
                 ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/40 cursor-wait'
                 : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'

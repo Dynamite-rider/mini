@@ -366,7 +366,7 @@ import time
 from prometheus_client import start_http_server, Counter, Gauge, Histogram
 import docker
 
-# JPMorgan CoE Quantitative Token Burn and Load Balance Governor
+# ${target.company} (${target.nodeId}) Quantitative Token Burn and Load Balance Governor
 TOTAL_TOKENS_CONSUMED = Counter(
     'llm_tokens_consumed_total',
     'Total LLM programmatic API tokens consumed across distributed nodes',
