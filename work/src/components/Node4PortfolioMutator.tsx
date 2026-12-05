@@ -44,8 +44,8 @@ export const Node4PortfolioMutator: React.FC<Node4PortfolioMutatorProps> = ({
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Algorithmic Portfolio Plagiarism Mutator
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl font-mono leading-relaxed">
-            Combines computed vector deficit tokens ({missingSkills.slice(0, 3).join(', ') || 'Systems Skills'}) with localized infrastructure parameters to output a 99.4% unique production architecture.
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+            Combines computed vector deficit tokens ({missingSkills.slice(0, 3).join(', ') || 'Systems Skills'}) with localized infrastructure parameters to output a unique production architecture [DEMO].
           </p>
         </div>
 

@@ -157,7 +157,7 @@ export const Node2SkillsPassport: React.FC<Node2SkillsPassportProps> = ({
             <KeyRound className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div className="text-xl font-mono font-bold text-indigo-900 dark:text-indigo-200 tabular-nums">
-            3.42x Multiplier
+            3.42x <span className="text-xs font-normal">[DEMO]</span>
           </div>
           <div className="text-[11px] text-indigo-700 dark:text-indigo-300 font-mono mt-0.5">Overrides College Cutoff</div>
         </div>

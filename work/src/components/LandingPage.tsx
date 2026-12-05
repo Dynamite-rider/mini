@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -10,12 +10,10 @@ import {
   Moon,
   SearchCheck,
   ShieldAlert,
-  Sparkles,
   Sun,
   UserCheck,
   Wallet,
-  X,
-  Zap
+  X
 } from 'lucide-react';
 import { CANDIDATE_PROFILES, CORPORATE_TARGETS } from '../data/mockData';
 import { CandidateProfile } from '../types';
@@ -106,6 +104,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [customTargetId, setCustomTargetId] = useState<string>(CORPORATE_TARGETS[0].id);
   const [formError, setFormError] = useState<string>('');
 
+  useEffect(() => {
+    if (!showAuthModal) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowAuthModal(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showAuthModal]);
+
   const previewTarget = useMemo(
     () => CORPORATE_TARGETS.find(t => t.id === previewTargetId) || CORPORATE_TARGETS[0],
     [previewTargetId]
@@ -180,7 +189,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
           >
             <span className="w-8 h-8 rounded-lg bg-indigo-600 text-white inline-flex items-center justify-center shadow-xs">
-              <Zap className="w-4 h-4" />
+              <Compass className="w-4 h-4" aria-hidden="true" />
             </span>
             <span>SkillBridge</span>
           </a>
@@ -202,9 +211,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="min-h-[44px] min-w-[44px] p-2.5 inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" /> : <Moon className="w-4 h-4 text-indigo-600" aria-hidden="true" />}
             </button>
 
             <button
@@ -232,11 +241,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#020617]">
           <div className="max-w-7xl mx-auto px-4 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Built for engineering students &amp; recent grads</span>
-              </div>
-
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
                 See what&apos;s actually missing between your resume and{' '}
                 <span className="text-indigo-600 dark:text-indigo-400">top tech offers.</span>
@@ -295,7 +299,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </h2>
                   </div>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
-                    <Zap className="w-3 h-3" />
+                    <Compass className="w-3 h-3" aria-hidden="true" />
                     {previewAnalysis.p99CalcLatencyMs}ms
                   </span>
                 </div>
@@ -453,7 +457,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               What SkillBridge Solves
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Three common roadblocks holding students back — solved in one place.
+              Three common roadblocks holding students back, solved in one place.
             </h2>
           </div>
 
@@ -480,7 +484,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Check any bootcamp syllabus before spending money. Catch hidden ISAs, outdated
-                tutorials, and copy-paste clones — and get free open-source learning paths instead.
+                tutorials, and copy-paste clones, and get free open-source learning paths instead.
               </p>
             </div>
 
@@ -587,7 +591,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#020617] px-4 lg:px-8 py-6 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
-            <Zap className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <Compass className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             <span>SkillBridge · Student Career &amp; Skill-Gap Workspace</span>
           </div>
           <div>Runs locally in your browser · Instant demo &amp; custom sign-in</div>
@@ -610,16 +614,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   Sign in to SkillBridge
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Instant local sign-in — saved right in your browser.
+                  Instant local sign-in, saved right in your browser.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAuthModal(false)}
                 aria-label="Close sign-in dialog"
-                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="min-h-[44px] min-w-[44px] p-2 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -718,7 +722,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         value={customName}
                         onChange={e => setCustomName(e.target.value)}
                         placeholder="e.g. Priya Sharma"
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
                       />
                     </div>
                     <div>
@@ -732,7 +736,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         max="10"
                         value={customCgpa}
                         onChange={e => setCustomCgpa(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
                       />
                     </div>
                   </div>
@@ -746,7 +750,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       value={customCollege}
                       onChange={e => setCustomCollege(e.target.value)}
                       placeholder="e.g. Tier-3 Engineering College"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
                     />
                   </div>
 
@@ -757,11 +761,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <select
                       value={customTargetId}
                       onChange={e => setCustomTargetId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
                     >
                       {CORPORATE_TARGETS.map(target => (
                         <option key={target.id} value={target.id}>
-                          {target.company} — {target.roleTitle}
+                          {target.company} ({target.roleTitle})
                         </option>
                       ))}
                     </select>

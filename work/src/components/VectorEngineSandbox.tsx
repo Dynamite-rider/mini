@@ -120,7 +120,7 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
               <div className="flex items-center gap-2">
                 <Cpu className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span className="text-xs font-mono tracking-wide text-slate-700 dark:text-slate-300 font-semibold">
-                  Source Vector (V<sub>c</sub> — Candidate)
+                  Source Vector (V<sub>c</sub>: Candidate)
                 </span>
               </div>
               <button
@@ -229,7 +229,7 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
                 value={newSkillInput}
                 onChange={e => setNewSkillInput(e.target.value)}
                 placeholder="Inject missing skill (e.g., Kafka, Docker)..."
-                className="flex-1 min-h-[44px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+                className="flex-1 min-h-[44px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus-visible:outline-2 focus-visible:outline-indigo-600"
               />
               <button
                 type="submit"
@@ -254,7 +254,7 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
               <div className="flex items-center gap-2">
                 <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span className="text-xs font-mono tracking-wide text-slate-700 dark:text-slate-300 font-semibold">
-                  Target Specification (V<sub>t</sub> — GCC Requisites)
+                  Target Specification (V<sub>t</sub>: GCC Requisites)
                 </span>
               </div>
 
@@ -266,7 +266,7 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
                   const found = targets.find(t => t.id === e.target.value);
                   if (found) onSelectTarget(found);
                 }}
-                className="min-h-[40px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-200 text-xs font-mono rounded-lg px-3 py-1.5 focus:outline-none focus:border-indigo-600"
+                className="min-h-[44px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-200 text-xs font-mono rounded-lg px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-indigo-600"
               >
                 {targets.map(t => (
                   <option key={t.id} value={t.id}>
@@ -418,7 +418,7 @@ export const VectorEngineSandbox: React.FC<VectorEngineSandboxProps> = ({
                         type="button"
                         onClick={() => onAddSkill(skill)}
                         title={`Click to acquire & add ${skill} to candidate vector`}
-                        className="px-2.5 py-1 min-h-[32px] rounded text-xs font-mono bg-white dark:bg-rose-950/80 border border-rose-300 dark:border-rose-500/50 text-rose-700 dark:text-rose-300 hover:bg-emerald-50 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 hover:border-emerald-400 transition-colors flex items-center gap-1 font-medium"
+                        className="px-3 py-2 min-h-[44px] rounded text-xs font-mono bg-white dark:bg-rose-950/80 border border-rose-300 dark:border-rose-500/50 text-rose-700 dark:text-rose-300 hover:bg-emerald-50 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 hover:border-emerald-400 transition-colors flex items-center gap-1 font-medium"
                       >
                         <span>+ {skill}</span>
                       </button>

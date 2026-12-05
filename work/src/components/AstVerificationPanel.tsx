@@ -132,7 +132,7 @@ export const AstVerificationPanel: React.FC<AstVerificationPanelProps> = ({
             <select
               value={language}
               onChange={e => setLanguage(e.target.value as typeof language)}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-indigo-600"
+              className="min-h-[44px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
             >
               <option value="python">Python (tree-sitter-python)</option>
               <option value="typescript">TypeScript (tree-sitter-typescript)</option>
@@ -173,7 +173,7 @@ export const AstVerificationPanel: React.FC<AstVerificationPanelProps> = ({
           onChange={e => setCode(e.target.value)}
           spellCheck={false}
           placeholder="Paste implementation code targeting your deficit tokens..."
-          className="w-full p-4 rounded-lg bg-slate-950 text-emerald-200 border border-slate-800 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500"
+          className="w-full p-4 rounded-lg bg-slate-950 text-emerald-200 border border-slate-800 font-mono text-xs leading-relaxed focus-visible:outline-2 focus-visible:outline-indigo-500"
         />
 
         {deficitTokens.length > 0 && (

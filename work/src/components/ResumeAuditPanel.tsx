@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CandidateProfile, CorporateTarget, ResumeAuditResult } from '../types';
-import { FileText, Upload, Sparkles, ArrowRight, Database, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { FileText, Upload, Cpu, ArrowRight, Database, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 
 interface ResumeAuditPanelProps {
   selectedCandidate: CandidateProfile;
@@ -22,7 +22,7 @@ export const ResumeAuditPanel: React.FC<ResumeAuditPanelProps> = ({
   const [candidateName, setCandidateName] = useState(selectedCandidate.name);
   const [targetMode, setTargetMode] = useState<'auto' | string>(selectedTarget.nodeId);
   const [resumeText, setResumeText] = useState(
-    `${selectedCandidate.name} — ${selectedCandidate.tierLabel} (${selectedCandidate.college}), CGPA ${selectedCandidate.cgpa}.\n` +
+    `${selectedCandidate.name}: ${selectedCandidate.tierLabel} (${selectedCandidate.college}), CGPA ${selectedCandidate.cgpa}.\n` +
       `Core Technical Skills: ${selectedCandidate.skills.join(', ')}.\n` +
       `Engineering Experience: Built REST APIs, automated Git workflows (${selectedCandidate.githubCommits} commits, ${selectedCandidate.prMergedCount} merged PRs), and microservice prototypes.`
   );
@@ -34,7 +34,7 @@ export const ResumeAuditPanel: React.FC<ResumeAuditPanelProps> = ({
     setCandidateName(selectedCandidate.name);
     setPdfFile(null);
     setResumeText(
-      `${selectedCandidate.name} — ${selectedCandidate.tierLabel} (${selectedCandidate.college}), CGPA ${selectedCandidate.cgpa}.\n` +
+      `${selectedCandidate.name}: ${selectedCandidate.tierLabel} (${selectedCandidate.college}), CGPA ${selectedCandidate.cgpa}.\n` +
         `Core Technical Skills: ${selectedCandidate.skills.join(', ')}.\n` +
         `GitHub Output: ${selectedCandidate.githubCommits} commits across ${selectedCandidate.githubRepos} repositories (${selectedCandidate.prMergedCount} merged PRs).`
     );
@@ -89,13 +89,13 @@ export const ResumeAuditPanel: React.FC<ResumeAuditPanelProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-indigo-700 dark:text-indigo-400 font-semibold mb-1">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
             <span>FAISS IndexHNSWFlat(384, 32) + SQLite Persistence</span>
           </div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             Live Resume Audit &amp; GCC Semantic Matching
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-mono mt-0.5">
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             Persists every audit into <code className="text-indigo-700 dark:text-indigo-300">candidate_audits</code> and returns an active <code className="text-indigo-700 dark:text-indigo-300">audit_id</code> for Roadmap &amp; AST Verification.
           </p>
         </div>
@@ -120,7 +120,7 @@ export const ResumeAuditPanel: React.FC<ResumeAuditPanelProps> = ({
               value={candidateName}
               onChange={e => setCandidateName(e.target.value)}
               placeholder="e.g., Rahul Kumar"
-              className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-indigo-600"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
             />
           </div>
 
@@ -131,7 +131,7 @@ export const ResumeAuditPanel: React.FC<ResumeAuditPanelProps> = ({
             <select
               value={targetMode}
               onChange={e => setTargetMode(e.target.value)}
-              className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-indigo-600"
+              className="w-full min-h-[44px] px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus-visible:outline-2 focus-visible:outline-indigo-600"
             >
               <option value="auto">Auto-Match Nearest GCC (FAISS HNSW)</option>
               {targets.map(t => (
@@ -168,7 +168,7 @@ export const ResumeAuditPanel: React.FC<ResumeAuditPanelProps> = ({
             value={resumeText}
             onChange={e => setResumeText(e.target.value)}
             placeholder="Paste candidate resume text or technical projects..."
-            className="w-full p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-600"
+            className="w-full p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
           />
         </div>
 

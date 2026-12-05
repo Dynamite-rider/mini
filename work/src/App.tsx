@@ -20,7 +20,7 @@ import { Node3SyllabusAuditor } from './components/Node3SyllabusAuditor';
 import { Node4PortfolioMutator } from './components/Node4PortfolioMutator';
 import { Node5OnboardingLimbo } from './components/Node5OnboardingLimbo';
 import { InterviewSandbox } from './components/InterviewSandbox';
-import { ShieldCheck, Cpu, Zap, Activity, Database } from 'lucide-react';
+import { ShieldCheck, Cpu, Activity, Database } from 'lucide-react';
 
 const SESSION_STORAGE_KEY = 'skillbridge_session';
 
@@ -235,29 +235,31 @@ export default function App() {
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs font-mono">
           <div className="flex flex-wrap items-center gap-4 text-slate-600 dark:text-slate-300">
             <span className="inline-flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span className="text-slate-500 dark:text-slate-400">P99 Target:</span>
+              <Cpu className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              <span className="text-slate-500 dark:text-slate-400">Client Set-Diff Latency:</span>
               <span className="text-emerald-700 dark:text-emerald-400 font-semibold tabular-nums">
-                &lt;78ms ({analysis.p99CalcLatencyMs}ms)
+                {analysis.p99CalcLatencyMs}ms
               </span>
             </span>
             <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">|</span>
             <span className="inline-flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span className="text-slate-500 dark:text-slate-400">MinHash LSH Gate Latency:</span>
-              <span className="text-indigo-700 dark:text-indigo-300 font-semibold tabular-nums">3.4ms</span>
+              <Activity className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              <span className="text-slate-500 dark:text-slate-400">FAISS L2 Distance:</span>
+              <span className="text-indigo-700 dark:text-indigo-300 font-semibold tabular-nums">
+                {latestAudit ? latestAudit.euclidean_distance.toFixed(4) : 'Run Resume Audit'}
+              </span>
             </span>
           </div>
           <div className="inline-flex items-center gap-3 text-emerald-700 dark:text-emerald-400 font-semibold">
             {activeAuditId !== null && (
               <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-700/60 text-indigo-700 dark:text-indigo-300">
-                <Database className="w-3 h-3" />
+                <Database className="w-3 h-3" aria-hidden="true" />
                 <span>Audit #{activeAuditId} Active</span>
               </span>
             )}
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>SQLite + E-Verify Sensor: ACTIVE</span>
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>SQLite Persistent Engine</span>
             </span>
           </div>
         </div>

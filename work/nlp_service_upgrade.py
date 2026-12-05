@@ -211,6 +211,58 @@ def _extract_matched_tokens(resume_text: str, required_tokens: list[str]) -> tup
     return matched, deficit, all_detected
 
 
+@app.get("/")
+def index():
+    records = database.get_db_records(limit=1)
+    counts = records["counts"]
+    return (
+        f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sovereign NLP & AST Microservice (:5001)</title>
+  <style>
+    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; }}
+    .card {{ background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-top: 16px; }}
+    code {{ background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #93c5fd; }}
+    a {{ color: #818cf8; }}
+    .ok {{ color: #34d399; font-weight: 700; }}
+  </style>
+</head>
+<body>
+  <h1>Sovereign NLP &amp; Tree-Sitter AST Microservice</h1>
+  <p>Status: <span class="ok">ONLINE</span> · Encoder: <code>{encoder.backend_name}</code> · FAISS Vectors: <code>{int(faiss_index.ntotal) if faiss_index is not None else 0}</code></p>
+  <div class="card">
+    <h3>SQLite Row Counts (<code>{records["database_file"]}</code>)</h3>
+    <ul>
+      <li><code>corporate_benchmarks</code>: {counts["corporate_benchmarks"]}</li>
+      <li><code>candidate_audits</code>: {counts["candidate_audits"]}</li>
+      <li><code>ast_verifications</code>: {counts["ast_verifications"]}</li>
+      <li><code>skills_passports</code>: {counts["skills_passports"]}</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Endpoints</h3>
+    <ul>
+      <li><a href="/api/health">GET /api/health</a></li>
+      <li><a href="/api/db/records">GET /api/db/records</a></li>
+      <li><code>POST /api/analyze-resume</code></li>
+      <li><code>POST /api/validate-code-ast</code></li>
+    </ul>
+    <p>Full-stack UI + Express proxy runs at <a href="http://localhost:3000">http://localhost:3000</a> (via <code>npm run dev</code>).</p>
+  </div>
+</body>
+</html>""",
+        200,
+        {"Content-Type": "text/html; charset=utf-8"},
+    )
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return ("", 204)
+
+
 @app.get("/api/health")
 def health():
     records = database.get_db_records(limit=1)

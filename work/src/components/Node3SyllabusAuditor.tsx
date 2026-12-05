@@ -57,7 +57,7 @@ export const Node3SyllabusAuditor: React.FC = () => {
             value={courseInput}
             onChange={e => setCourseInput(e.target.value)}
             placeholder="Paste predatory course URL or curriculum title (e.g., ₹49,999 Full Stack Placement Guarantee)..."
-            className="flex-1 min-h-[44px] bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-2.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
+            className="flex-1 min-h-[44px] bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-2.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus-visible:outline-2 focus-visible:outline-indigo-600"
           />
           <button
             type="button"
