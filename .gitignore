@@ -73,3 +73,8 @@ Thumbs.db
 
 
 /mit_repo/
+
+
+.agents/
+agents/
+skills-lock.json
