@@ -83,20 +83,20 @@ export const RemediationRoadmap: React.FC<RemediationRoadmapProps> = ({
   onRunAuditFirst,
 }) => {
   return (
-    <section className="rounded-xl bg-white dark:bg-[#090F1E] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+    <section className="rounded-xl bg-white dark:bg-[#151513] border border-[#E2DED5] dark:border-[#272724] p-6 sm:p-8 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E2DED5] dark:border-[#272724]">
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="font-display text-xl sm:text-2xl font-semibold text-[#0C0C0B] dark:text-[#F4F1EA] tracking-[-0.025em]">
             Your Build Plan for {latestAudit?.company || target.company}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm text-[#57554E] dark:text-[#A19E95]">
             Focus on these {deficitTokens.length} missing skill{deficitTokens.length === 1 ? '' : 's'} using free, original engineering tasks below.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {activeAuditId !== null ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
               <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Linked to Resume Check #{activeAuditId}</span>
             </span>
@@ -104,7 +104,7 @@ export const RemediationRoadmap: React.FC<RemediationRoadmapProps> = ({
             <button
               type="button"
               onClick={onRunAuditFirst}
-              className="px-3.5 py-2 min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="px-3.5 py-2 min-h-[44px] rounded-lg border border-[#E2DED5] dark:border-[#272724] bg-[#F4F1EA]/60 dark:bg-[#1C1C19] text-xs font-medium text-[#0C0C0B] dark:text-[#F4F1EA] hover:bg-[#E2DED5]/50 dark:hover:bg-[#272724] transition-colors"
             >
               Link a Resume Check in Step 1
             </button>
@@ -113,18 +113,18 @@ export const RemediationRoadmap: React.FC<RemediationRoadmapProps> = ({
       </div>
 
       {deficitTokens.length === 0 ? (
-        <div className="p-6 rounded-lg bg-emerald-50/70 dark:bg-[#0F172A] border border-emerald-200 dark:border-emerald-800/60 text-center space-y-3">
+        <div className="p-6 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
           <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto" aria-hidden="true" />
-          <div className="text-base font-semibold text-slate-900 dark:text-white">
+          <div className="text-base font-semibold text-[#0C0C0B] dark:text-[#F4F1EA]">
             No missing skills left for {latestAudit?.company || target.company}
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto">
+          <p className="text-sm text-[#57554E] dark:text-[#A19E95] max-w-lg mx-auto">
             Your resume covers every listed skill for this role. Generate or submit your code below to earn your Verified Profile.
           </p>
           <button
             type="button"
             onClick={onProceedToAst}
-            className="px-4 py-2.5 min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-2 transition-colors"
+            className="px-4 py-2.5 min-h-[44px] rounded-lg bg-[#0C0C0B] text-[#F4F1EA] hover:bg-[#1C1C19] dark:bg-[#F4F1EA] dark:text-[#0C0C0B] dark:hover:bg-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
           >
             <span>Go to Step 3: Verify Code</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -141,19 +141,19 @@ export const RemediationRoadmap: React.FC<RemediationRoadmapProps> = ({
             return (
               <div
                 key={token}
-                className="p-5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-2.5"
+                className="p-5 rounded-lg bg-[#F4F1EA]/70 dark:bg-[#1C1C19] border border-[#E2DED5] dark:border-[#272724] space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+                  <span className="text-xs font-mono font-semibold text-[#FF4F17]">
                     Task {idx + 1}: {token}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-xs bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                  <span className="px-2 py-0.5 rounded font-mono text-xs bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30">
                     Missing Skill
                   </span>
                 </div>
-                <h2 className="text-base font-semibold text-slate-900 dark:text-white">{plan.milestone}</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{plan.deliverable}</p>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-emerald-700 dark:text-emerald-400">
+                <h2 className="text-base font-semibold text-[#0C0C0B] dark:text-[#F4F1EA]">{plan.milestone}</h2>
+                <p className="text-sm text-[#57554E] dark:text-[#A19E95] leading-relaxed">{plan.deliverable}</p>
+                <div className="pt-2 border-t border-[#E2DED5] dark:border-[#272724] text-xs text-emerald-700 dark:text-emerald-400">
                   Check goal: {plan.verificationGate}
                 </div>
               </div>

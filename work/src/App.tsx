@@ -20,10 +20,11 @@ import { Node3SyllabusAuditor } from './components/Node3SyllabusAuditor';
 import { Node4PortfolioMutator } from './components/Node4PortfolioMutator';
 import { Node5OnboardingLimbo } from './components/Node5OnboardingLimbo';
 import { InterviewSandbox } from './components/InterviewSandbox';
-import { CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import { BrandLogo } from './components/BrandLogo';
 
-const SESSION_STORAGE_KEY = 'skillbridge_session';
-const THEME_STORAGE_KEY = 'skillbridge_theme';
+const SESSION_STORAGE_KEY = 'vero_session';
+const THEME_STORAGE_KEY = 'vero_theme';
 
 function loadInitialDarkMode(): boolean {
   try {
@@ -241,7 +242,7 @@ export default function App() {
   const currentMeta = STEP_META[activeTab] || STEP_META.resume;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-white flex flex-col selection:bg-indigo-600 selection:text-white font-sans antialiased transition-colors duration-200">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#0C0C0B] dark:bg-[#0C0C0B] dark:text-[#F4F1EA] flex flex-col selection:bg-[#FF4F17] selection:text-white font-sans antialiased transition-colors duration-200">
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -254,22 +255,23 @@ export default function App() {
 
       <main className="flex-1 max-w-6xl mx-auto px-4 lg:px-8 py-8 w-full space-y-8">
         {/* Trunk Test Context Strip: where you are + linked session state */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E2DED5] dark:border-[#272724]">
           <div>
-            <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-              {currentMeta.step}
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] font-semibold text-[#FF4F17]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF4F17]" aria-hidden="true" />
+              <span>{currentMeta.step}</span>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+            <p className="text-sm text-[#57554E] dark:text-[#A19E95] mt-1">
               {currentMeta.summary}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs">
-            <span className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#090F1E] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+            <span className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#151513] border border-[#E2DED5] dark:border-[#272724] text-[#0C0C0B] dark:text-[#F4F1EA]">
               Target: <strong className="font-semibold">{latestAudit?.company || selectedTarget.company}</strong>
             </span>
             {activeAuditId !== null && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-medium font-mono">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Resume Check #{activeAuditId} Linked</span>
               </span>
@@ -384,14 +386,14 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-900 bg-white dark:bg-[#020617] px-4 lg:px-8 py-5 text-xs text-slate-500 mt-auto transition-colors">
+      <footer className="border-t border-[#E2DED5] dark:border-[#272724] bg-[#F4F1EA] dark:bg-[#0C0C0B] px-4 lg:px-8 py-5 text-xs text-[#78756C] dark:text-[#6E6B63] mt-auto transition-colors">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-            <span>SkillBridge · Built for engineering students</span>
+          <div className="flex items-center gap-2 text-[#0C0C0B] dark:text-[#F4F1EA] font-display font-semibold tracking-tight">
+            <BrandLogo className="w-5 h-5 shrink-0" />
+            <span>Vero · Verified Engineering Proof</span>
           </div>
-          <div className="text-slate-500 dark:text-slate-500">
-            Local resume matching, code verification &amp; SQLite storage
+          <div className="font-mono text-[11px] text-[#78756C] dark:text-[#6E6B63]">
+            Local resume matching · Tree-Sitter AST · SQLite WAL
           </div>
         </div>
       </footer>

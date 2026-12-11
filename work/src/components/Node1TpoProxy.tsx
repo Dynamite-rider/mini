@@ -41,28 +41,28 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
   };
 
   return (
-    <div className="rounded-xl bg-white dark:bg-[#0f172a]/75 border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-6">
+    <div className="rounded-xl bg-white dark:bg-[#151513] border border-[#E2DED5] dark:border-[#272724] p-6 space-y-6">
       {/* Node Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2DED5] dark:border-[#272724]">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">
-            <span className="font-semibold text-indigo-700 dark:text-indigo-400">Node 01 [SIMULATION]</span>
+          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#57554E] dark:text-[#A19E95] mb-1">
+            <span className="font-semibold text-[#F59E0B]">Node 01 [SIMULATION]</span>
             <span aria-hidden="true">·</span>
             <span>Institutional Evasion Multiplier</span>
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.025em] text-[#0C0C0B] dark:text-[#F4F1EA]">
             The TPO Blockade Proxy Portal
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl font-mono leading-relaxed">
-            Neutralizes punitive "One Student, One Job" college placement cell rules by tunneling verified candidate code tokens directly into GCC referral streams without college server detection.
+          <p className="text-xs text-[#57554E] dark:text-[#A19E95] mt-1 max-w-2xl font-mono leading-relaxed">
+            Neutralizes punitive &ldquo;One Student, One Job&rdquo; college placement cell rules by tunneling verified candidate code tokens directly into GCC referral streams without college server detection.
           </p>
         </div>
 
         {/* Stealth Switch */}
-        <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 rounded-lg shrink-0">
+        <div className="flex items-center gap-3 bg-[#F4F1EA]/70 dark:bg-[#1C1C19] border border-[#E2DED5] dark:border-[#272724] px-3.5 py-2.5 rounded-lg shrink-0">
           <div className="text-right">
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">Stealth Router</div>
-            <div className={`text-xs font-mono font-bold ${stealthActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
+            <div className="text-[11px] font-mono text-[#57554E] dark:text-[#A19E95]">Stealth Router</div>
+            <div className={`text-xs font-mono font-bold ${stealthActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
               {stealthActive ? 'Active (AES-256)' : 'Direct (Exposed)'}
             </div>
           </div>
@@ -72,11 +72,11 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
             aria-checked={stealthActive}
             aria-label="Toggle Stealth Proxy Router"
             onClick={() => setStealthActive(!stealthActive)}
-            className={`w-12 h-7 flex items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-indigo-600 ${
+            className={`w-12 h-7 flex items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF4F17] ${
               stealthActive ? 'bg-emerald-600 justify-end' : 'bg-rose-600 justify-start'
             }`}
           >
-            <span className="bg-white w-5 h-5 rounded-full shadow-xs"></span>
+            <span className="bg-white w-5 h-5 rounded-full"></span>
           </button>
         </div>
       </div>
@@ -84,37 +84,37 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
       {/* Comparison Grid: College TPO View vs Sovereign GCC View */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* What the College Placement Cell Sees */}
-        <div className={`p-4 rounded-lg border ${stealthActive ? 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-700/60'}`}>
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
-              <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+        <div className={`p-4 rounded-lg border ${stealthActive ? 'bg-[#F4F1EA]/70 dark:bg-[#1C1C19] border-[#E2DED5] dark:border-[#272724]' : 'bg-rose-500/10 border-rose-500/30'}`}>
+          <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#E2DED5] dark:border-[#272724]">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#0C0C0B] dark:text-[#F4F1EA]">
+              <ShieldAlert className="w-4 h-4 text-[#FF4F17]" />
               <span>College TPO Monitoring Log</span>
             </div>
-            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-mono text-[#57554E] dark:text-[#A19E95]">
               Campus Subnet
             </span>
           </div>
 
           <div className="space-y-2.5 text-xs font-mono">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500 shrink-0">Candidate Ref:</span>
-              <span className="text-slate-800 dark:text-slate-300 truncate">{candidate.id.toUpperCase()}</span>
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Candidate Ref:</span>
+              <span className="text-[#0C0C0B] dark:text-[#F4F1EA] truncate">{candidate.id.toUpperCase()}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500 shrink-0">Recorded Status:</span>
-              <span className="text-amber-700 dark:text-amber-400 font-semibold truncate" title={candidate.placementBlock}>
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Recorded Status:</span>
+              <span className="text-[#FF4F17] font-semibold truncate" title={candidate.placementBlock}>
                 {candidate.placementBlock}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500 shrink-0">Campus Gate:</span>
-              <span className="text-rose-700 dark:text-rose-400 font-semibold text-right">
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Campus Gate:</span>
+              <span className="text-rose-600 dark:text-rose-400 font-semibold text-right">
                 Locked (Barred from off-campus drives)
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-500 shrink-0">Intercept Sensor:</span>
-              <span className={stealthActive ? 'text-emerald-700 dark:text-emerald-400 font-bold text-right' : 'text-rose-700 dark:text-rose-400 font-bold text-right'}>
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Intercept Sensor:</span>
+              <span className={stealthActive ? 'text-emerald-700 dark:text-emerald-400 font-bold text-right' : 'text-rose-600 dark:text-rose-400 font-bold text-right'}>
                 {stealthActive ? '0 Packets Detected (Blind)' : 'ALERT: Unauthorized Application!'}
               </span>
             </div>
@@ -122,9 +122,9 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
         </div>
 
         {/* What the Corporate GCC Engineering Manager Receives */}
-        <div className="p-4 rounded-lg bg-emerald-50/50 dark:bg-slate-950/60 border border-emerald-200 dark:border-emerald-900/50">
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-emerald-200/80 dark:border-slate-800">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-400">
+        <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+          <div className="flex items-center justify-between mb-3 pb-2 border-b border-emerald-500/20">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
               <span>Direct GCC Feed ({target.company})</span>
             </div>
@@ -135,32 +135,32 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
 
           <div className="space-y-2.5 text-xs font-mono">
             <div className="flex justify-between gap-2">
-              <span className="text-slate-600 dark:text-slate-500 shrink-0">Stealth Proxy Node:</span>
-              <span className="text-indigo-700 dark:text-indigo-400 font-bold truncate">SOV_PROXY_BLR_09X (Anonymized)</span>
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Stealth Proxy Node:</span>
+              <span className="text-[#FF4F17] font-bold truncate">SOV_PROXY_BLR_09X (Anonymized)</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-600 dark:text-slate-500 shrink-0">Institutional Filter:</span>
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Institutional Filter:</span>
               <span className="text-emerald-700 dark:text-emerald-400 font-semibold text-right">Bypassed (Zero Domain Trace)</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-600 dark:text-slate-500 shrink-0">Proof of Work:</span>
-              <span className="text-slate-800 dark:text-slate-300 font-semibold truncate">
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Proof of Work:</span>
+              <span className="text-[#0C0C0B] dark:text-[#F4F1EA] font-semibold truncate">
                 {candidate.githubCommits} Commits · {candidate.skills.slice(0, 4).join(', ')}
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-slate-600 dark:text-slate-500 shrink-0">Routing Target:</span>
-              <span className="text-slate-800 dark:text-slate-200 truncate">{target.nodeId} · Engineering Review</span>
+              <span className="text-[#57554E] dark:text-[#A19E95] shrink-0">Routing Target:</span>
+              <span className="text-[#0C0C0B] dark:text-[#F4F1EA] truncate">{target.nodeId} · Engineering Review</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Simulated Stealth Router Dispatch Console */}
-      <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+      <div className="p-4 rounded-lg bg-[#F4F1EA]/70 dark:bg-[#1C1C19] border border-[#E2DED5] dark:border-[#272724] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
-            <Terminal className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <div className="flex items-center gap-2 text-xs font-mono text-[#0C0C0B] dark:text-[#F4F1EA]">
+            <Terminal className="w-4 h-4 text-[#FF4F17]" />
             <span className="font-semibold">Simulated Tunneling &amp; Referral Dispatch Stream</span>
           </div>
           <button
@@ -169,8 +169,8 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
             disabled={isDispatching}
             className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
               isDispatching
-                ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/40 cursor-wait'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                ? 'bg-[#E2DED5] dark:bg-[#272724] text-[#57554E] dark:text-[#A19E95] cursor-wait'
+                : 'bg-[#0C0C0B] text-[#F4F1EA] hover:bg-[#1C1C19] dark:bg-[#F4F1EA] dark:text-[#0C0C0B] dark:hover:bg-white'
             }`}
           >
             <Send className="w-3.5 h-3.5" />
@@ -179,17 +179,17 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
         </div>
 
         {/* Log Output Window */}
-        <div className="bg-white dark:bg-[#020617] rounded-lg p-3.5 border border-slate-200 dark:border-slate-900 font-mono text-xs text-slate-700 dark:text-slate-300 space-y-1.5 h-36 overflow-y-auto">
+        <div className="bg-white dark:bg-[#0C0C0B] rounded-lg p-3.5 border border-[#E2DED5] dark:border-[#272724] font-mono text-xs text-[#0C0C0B] dark:text-[#F4F1EA] space-y-1.5 h-36 overflow-y-auto">
           {dispatchLogs.map((log, idx) => (
             <div key={idx} className="leading-relaxed flex items-start gap-2">
-              <span className="text-slate-400 dark:text-slate-600 select-none">&gt;</span>
+              <span className="text-[#57554E] dark:text-[#A19E95] select-none">&gt;</span>
               <span
                 className={
                   log.includes('DELIVERY')
                     ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
                     : log.includes('BYPASS')
-                    ? 'text-indigo-700 dark:text-indigo-300 font-medium'
-                    : 'text-slate-700 dark:text-slate-300'
+                    ? 'text-[#FF4F17] font-medium'
+                    : 'text-[#0C0C0B] dark:text-[#F4F1EA]'
                 }
               >
                 {log}
@@ -199,12 +199,12 @@ export const Node1TpoProxy: React.FC<Node1TpoProxyProps> = ({ candidate, target 
         </div>
 
         {dispatchedSuccess && (
-          <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-emerald-800 dark:text-emerald-300">
+          <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>Candidate referral routed directly to {target.company} Engineering Lead without TPO alert.</span>
             </div>
-            <span className="font-bold text-emerald-900 dark:text-white shrink-0">HTTP 202 ACCEPTED</span>
+            <span className="font-bold text-[#0C0C0B] dark:text-[#F4F1EA] shrink-0">HTTP 202 ACCEPTED</span>
           </div>
         )}
       </div>
