@@ -1,4 +1,4 @@
-# Sovereign Recruitment Inversion Engine
+﻿# Vero — Sovereign Recruitment Inversion Engine
 
 Local-first competency gap analysis, semantic GCC role matching, and AST-based code verification for engineering candidates (aligned with **UN SDG Targets 8.6 & 4.4**).
 
@@ -20,9 +20,9 @@ flowchart LR
 ## Core Capabilities
 
 - **Semantic GCC Matching (`FAISS` + `all-MiniLM-L6-v2`):** Indexes 6 Tier-1 GCC engineering benchmarks (`STRIPE-BLR-INFRA`, `AMAZON-HYD-SYSTEMS`, `CRED-BLR-CORE`, `RAZORPAY-BLR-PAYMENTS`, `UBER-BLR-MOBILITY`, `ZOMATO-GGN-SCALE`) in `faiss.IndexHNSWFlat(384, 32)` for low-latency vector similarity search.
-- **Asymmetric Skill-Deficit Engine (`JD \ R`):** Normalizes resume tokens across canonical aliases (e.g., `Postgres → PostgreSQL`, `K8s → Kubernetes`) to compute exact missing requirements and pre-populate a targeted **Remediation Roadmap**.
+- **Asymmetric Skill-Deficit Engine (`JD \ R`):** Normalizes resume tokens across canonical aliases (e.g., `Postgres → PostgreSQL`, `K8s → Kubernetes`) to compute exact missing requirements and pre-populate a targeted **Build Plan**.
 - **Multi-Language Tree-Sitter AST Verifier:** Parses submitted implementations across Python, JavaScript, TypeScript, Go, Java, and C++ to evaluate structural complexity, flag generic boilerplate, and automatically mint a SHA-256 **Skills Passport** on verification pass.
-- **Persistent SQLite Storage & Inspector:** Stores benchmarks, resume audits, AST runs, and issued passports in `sovereign_engine.db` (`PRAGMA foreign_keys = ON`, WAL mode) with a live **Database Inspector (SQLite)** tab in the UI.
+- **Persistent SQLite Storage & Inspector:** Stores benchmarks, resume audits, AST runs, and issued passports in `sovereign_engine.db` (`PRAGMA foreign_keys = ON`, WAL mode) with a live **Saved Records** tab in the UI.
 
 ---
 
@@ -107,3 +107,8 @@ work/
     ├── data/mockData.ts      # GCC targets & baseline candidate profiles
     └── components/           # ResumeAuditPanel, RemediationRoadmap, AstVerificationPanel, DatabaseInspector, Nodes 1–5
 ```
+
+## License
+
+Released under the **MIT License**.
+
