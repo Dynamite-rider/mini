@@ -108,7 +108,3 @@ work/
     └── components/           # ResumeAuditPanel, RemediationRoadmap, AstVerificationPanel, DatabaseInspector, Nodes 1–5
 ```
 
-## License
-
-Released under the **MIT License**.
-
